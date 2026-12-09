@@ -41,8 +41,8 @@ header.top{position:sticky;top:0;z-index:50;border-top:4px solid var(--red);back
 .q .l{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);white-space:nowrap}
 .q .v{font-family:var(--mono);font-size:15px;font-weight:600;white-space:nowrap}
 .q .d{font-size:10.5px;color:var(--muted);white-space:nowrap}
-.q.rating{border-color:rgba(227,162,58,.55);background:rgba(227,162,58,.08)}
-.q.rating .v{color:var(--warn)}
+.q.rating{border-color:rgba(229,83,75,.6);background:rgba(229,83,75,.09)}
+.q.rating .v{color:var(--bad)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
 .tabs::-webkit-scrollbar{display:none}
 .tab-btn{appearance:none;border:0;background:transparent;color:var(--muted);font:600 13px var(--sans);padding:11px 10px 12px;cursor:pointer;
@@ -261,7 +261,7 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
 
 /* recommendation */
 .rec-hero{display:grid;grid-template-columns:340px 1fr;gap:16px}
-.rating-big{font:800 46px var(--sans);letter-spacing:2px;color:var(--warn);line-height:1}
+.rating-big{font:800 46px var(--sans);letter-spacing:2px;color:var(--bad);line-height:1}
 .pt-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
 .pt-row .it .l{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
 .pt-row .it .v{font:700 20px var(--mono)}
@@ -324,31 +324,153 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
 .rc h4{color:#ff6b77}
 .tab-head h2 .k{color:var(--red)}
 
-.srcbox{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
-.srcbox summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:600;color:#dfe3ee;font-size:13px;display:flex;align-items:center;gap:8px}
-.srcbox summary::-webkit-details-marker{display:none}
-.srcbox summary::before{content:"▸";color:var(--muted);transition:transform .2s;display:inline-block}
-.srcbox[open] summary::before{transform:rotate(90deg)}
-.srcbox .srcbody{padding:0 16px 14px}
-.foot{padding-bottom:28px}
+
+/* ===== cover page ===== */
+body.on-cover{overflow:hidden}
+#cover{position:fixed;inset:0;z-index:1000;overflow:auto;color:var(--text);display:grid;place-items:center;padding:40px 36px;
+  background:radial-gradient(1000px 640px at 100% 0%,rgba(200,16,46,.28),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(200,16,46,.12),transparent 60%),var(--bg)}
+#cover.gone{display:none}
+#cover .grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+#cover .glow{position:absolute;border-radius:50%;pointer-events:none;width:620px;height:620px;right:-180px;bottom:-230px;background:radial-gradient(circle,rgba(237,27,45,.22),transparent 65%);animation:cvfloat 10s ease-in-out infinite}
+@keyframes cvfloat{50%{transform:translate(-30px,-22px)}}
+@keyframes cvrise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cv-in{position:relative;z-index:1;width:100%;max-width:1360px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
+.cv-l>*{animation:cvrise .7s both}.cv-l>*:nth-child(2){animation-delay:.08s}.cv-l>*:nth-child(3){animation-delay:.16s}.cv-l>*:nth-child(4){animation-delay:.24s}.cv-l>*:nth-child(5){animation-delay:.32s}.cv-l>*:nth-child(6){animation-delay:.4s}.cv-l>*:nth-child(7){animation-delay:.48s}
+.cv-brand{display:flex;align-items:center;gap:14px}
+.cv-brand img{height:58px;width:auto;max-width:260px;object-fit:contain}
+.cv-brand b{display:block;font-size:21px}.cv-brand span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.cv-l h1{font-size:52px;line-height:1.06;margin:26px 0 10px;letter-spacing:-1.2px;font-weight:800}
+.cv-l h1 em{font-style:normal;color:var(--red)}
+.cv-sub{color:var(--muted);font-size:17px;max-width:760px;margin:0 0 18px}
+.cv-flow{display:block;width:100%;max-width:760px;margin:0 0 18px}
+.cv-meta{display:grid;grid-template-columns:repeat(3,auto);gap:14px 40px;justify-content:start;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cv-meta span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)}
+.cv-meta b{font-family:var(--mono);font-size:17px;white-space:nowrap}.cv-meta .sell{color:var(--bad)}
+.cv-q{margin:20px 0 24px;color:#d6d6de;font-size:16px;max-width:780px;line-height:1.55}
+.cv-go{position:relative;overflow:hidden;font:700 16px var(--sans);border:0;border-radius:999px;padding:13px 28px;background:var(--red-d);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cv-go:hover{transform:translateX(4px);box-shadow:0 8px 24px rgba(237,27,45,.5)}
+.cv-go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:cvshine 2.8s ease-in-out infinite}
+@keyframes cvshine{0%{background-position:150% 0}60%,100%{background-position:-100% 0}}
+.cv-by{margin-top:22px;font-size:12.5px;color:var(--dim)}
+.cv-toc{background:rgba(20,20,24,.86);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.4);border-radius:18px;padding:18px 16px;backdrop-filter:blur(6px);max-height:calc(100vh - 80px);overflow:auto;animation:cvrise .7s .3s both}
+.cv-toc h4{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);margin:0 6px 8px;font-weight:600}
+.cv-toc details{border-bottom:1px solid var(--line);padding:2px 0}.cv-toc details:last-child{border-bottom:0}
+.cv-toc summary{list-style:none;display:flex;align-items:center;cursor:pointer}.cv-toc summary::-webkit-details-marker{display:none}
+.cv-toc a{display:block;color:var(--text);padding:7px 8px;border-radius:8px;cursor:pointer;text-decoration:none;transition:background .15s,padding .2s}
+.cv-toc a:hover{background:rgba(237,27,45,.12);padding-left:12px}
+.cv-toc .tt{flex:1;font-weight:700;font-size:13.5px;display:flex;gap:10px;align-items:center}
+.cv-toc .tt em{font:700 11px var(--mono);font-style:normal;background:rgba(237,27,45,.14);color:#ff8a94;border-radius:6px;padding:1px 6px}
+.cv-toc .chev{width:26px;height:26px;display:grid;place-items:center;color:var(--dim);transition:transform .25s}
+.cv-toc details[open] .chev{transform:rotate(90deg)}
+.cv-toc .ts{font-size:12.5px;color:var(--muted);padding-left:34px;position:relative}
+.cv-toc .ts::before{content:"";position:absolute;left:20px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--red)}
+#cover.leave{animation:cvout .55s cubic-bezier(.6,0,.4,1) forwards}
+#cover.enter{animation:cvrise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cvout{to{opacity:0;transform:translateY(-60px) scale(.97);filter:blur(4px)}}
+.brand-logo{cursor:pointer}
+.cv-logo{height:58px;width:auto;display:block;filter:drop-shadow(0 6px 18px rgba(200,16,46,.35))}
+.cv-brand>div{border-left:1px solid var(--line2);padding-left:16px}
+@media (max-width:1100px){.cv-in{grid-template-columns:1fr}.cv-l h1{font-size:40px}}
+
+/* ===== motion ===== */
+#wipe{position:fixed;inset:0;z-index:1100;pointer-events:none;background:linear-gradient(120deg,#0a0a0c 0%,#3a0610 55%,#C8102E 100%);transform:translateY(100%)}
+#wipe.go{animation:wipe .95s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipe{0%{transform:translateY(100%)}45%,55%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#C8102E,#ff6b78);z-index:1200;box-shadow:0 0 10px rgba(237,27,45,.7);opacity:0}
+#pbar.run{animation:pbar .6s ease-out forwards}
+@keyframes pbar{0%{width:0;opacity:1}80%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent 0,transparent 40%,#ff6b78 48%,#C8102E 52%,transparent 60%,transparent 100%);background-size:250% 100%;animation:current 3.4s linear infinite}
+@keyframes current{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pane.fx .kpi,.pane.fx .card{animation:fadeUp .5s cubic-bezier(.2,.7,.3,1) both}
+.pane.fx .grid>*:nth-child(2){animation-delay:.06s}.pane.fx .grid>*:nth-child(3){animation-delay:.12s}.pane.fx .grid>*:nth-child(4){animation-delay:.18s}.pane.fx .grid>*:nth-child(5){animation-delay:.24s}.pane.fx .grid>*:nth-child(6){animation-delay:.3s}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes inL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+section.tab.in-r{animation:inR .42s cubic-bezier(.2,.8,.2,1) both}section.tab.in-l{animation:inL .42s cubic-bezier(.2,.8,.2,1) both}
+.card,.kpi{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover,.kpi:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35);border-color:var(--line2)}
+.sub-btn{position:relative;overflow:hidden}.sub-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(237,27,45,.35);transform:scale(0);opacity:0;pointer-events:none}
+.sub-btn.active::after{animation:ripple .5s ease-out}
+@keyframes ripple{0%{transform:scale(0);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.tab-btn.active{position:relative}.tab-btn.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--red);animation:grow .4s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+
+#tbl-peers-op th,#tbl-peers-op td{padding-left:7px;padding-right:7px}#tbl-peers-op td:last-child{max-width:160px;white-space:normal;text-align:left;font-family:var(--sans)}#tbl-peers-op th{white-space:normal}
+/* ===== sources, methodology & AI use ===== */
+footer.rpt{margin:8px auto 40px}
+.srcbox{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.srcbox>summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--muted);list-style:none}
+.srcbox>summary::-webkit-details-marker{display:none}
+.srcbox>summary::before{content:"▸ ";color:var(--red)}.srcbox[open]>summary::before{content:"▾ "}
+.srcbody{padding:4px 18px 16px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.srcbody ol{padding-left:18px;margin:6px 0}.srcbody li{margin-bottom:4px}.srcbody a{color:#ff8a94}
+.srcbody .ai{border-left:3px solid var(--red);background:rgba(237,27,45,.06);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+
+@media (prefers-reduced-motion: reduce){#cover,#cover *,#wipe,.pane.fx .card,.pane.fx .kpi,section.tab,header.top::after,.cv-go::after{animation:none !important}.card,.kpi{transition:none !important}}
+
 </style>
 </head>
-<body>
-<div style="background:#0F3236;color:#E9F0EE;font:500 14px/1.4 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:10px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #A8834A;position:relative;z-index:1000"><a href="grainger.html" style="color:#E9F0EE;text-decoration:none">&#8592; Back to the case study</a><a href="../index.html" style="color:#CDAE78;text-decoration:none">vivekreddysama.com</a></div>
+<body class="on-cover">
+<style>#cover{top:42px}@media (max-width:1100px){.cv-in{grid-template-columns:minmax(0,1fr)!important}.cv-l>*{min-width:0;max-width:100%}}@media (max-width:600px){#cover{padding:24px 18px}.cv-l h1{font-size:30px!important}.cv-brand{flex-wrap:wrap}.cv-meta{grid-template-columns:1fr 1fr!important}}</style><div style="background:#0F3236;color:#E9F0EE;font:500 14px/1.4 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;height:42px;box-sizing:border-box;padding:0 20px;display:flex;gap:18px;align-items:center;white-space:nowrap;overflow:hidden;border-bottom:1px solid #A8834A;position:relative;z-index:1001"><a href="grainger.html" style="color:#E9F0EE;text-decoration:none">&#8592; Back to the case study</a><a href="../index.html" style="color:#CDAE78;text-decoration:none">vivekreddysama.com</a></div>
+<div id="cover"><div class="grid-bg"></div><div class="glow"></div>
+ <div class="cv-in">
+  <div class="cv-l">
+   <div class="cv-brand"><img id="cvLogo" class="cv-logo" alt="Grainger logo"><div><b>W.W. Grainger, Inc.</b><span>NYSE: GWW · Equity Research Report</span></div></div>
+   <h1>The best operator in MRO distribution, <em>at a full price</em></h1>
+   <p class="cv-sub">Individual equity research report on Grainger, North America's largest distributor of maintenance, repair and operating supplies</p>
+   <svg class="cv-flow" viewBox="0 0 760 128" aria-hidden="true">
+    <g font-family="DM Sans" text-anchor="middle" font-size="11.5" fill="#9a9aa6">
+     <rect x="8" y="22" width="170" height="70" rx="12" fill="#141418" stroke="#26262d"/>
+     <path d="M48 76 V48 L64 40 V48 L80 40 V48 L96 40 V76 Z" fill="none" stroke="#cfd0d8" stroke-width="2"/><rect x="104" y="36" width="8" height="40" fill="none" stroke="#cfd0d8" stroke-width="2"/>
+     <text x="93" y="110">Thousands of suppliers</text>
+     <rect x="295" y="10" width="170" height="94" rx="14" fill="#1a0a0d" stroke="#C8102E" stroke-width="1.5"/>
+     <path d="M345 62 L380 42 L415 62 V86 H345 Z" fill="none" stroke="#ED1B2D" stroke-width="2"/><rect x="370" y="68" width="20" height="18" fill="none" stroke="#ED1B2D" stroke-width="2"/>
+     <text x="380" y="30" fill="#fff" font-weight="700" font-size="13">GRAINGER</text><text x="380" y="124">Distribution centers · KeepStock</text>
+     <rect x="582" y="22" width="170" height="70" rx="12" fill="#141418" stroke="#26262d"/>
+     <g fill="none" stroke="#cfd0d8" stroke-width="2"><circle cx="645" cy="48" r="7"/><path d="M632 76 c2-12 24-12 26 0"/><circle cx="672" cy="44" r="8"/><path d="M657 76 c2-15 28-15 30 0"/><circle cx="699" cy="48" r="7"/><path d="M686 76 c2-12 24-12 26 0"/></g>
+     <text x="667" y="110">4.6M+ business customers</text>
+     <line x1="182" y1="57" x2="290" y2="57" stroke="#3a3a44" stroke-width="2"/><line x1="470" y1="57" x2="578" y2="57" stroke="#3a3a44" stroke-width="2"/>
+     <circle r="4" fill="#ED1B2D"><animateMotion dur="1.8s" repeatCount="indefinite" path="M182,57 L290,57"/></circle>
+     <circle r="4" fill="#ED1B2D"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M182,57 L290,57"/></circle>
+     <circle r="4" fill="#ED1B2D"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M182,57 L290,57"/></circle>
+     <circle r="4" fill="#fff"><animateMotion dur="1.8s" repeatCount="indefinite" path="M470,57 L578,57"/></circle>
+     <circle r="4" fill="#fff"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M470,57 L578,57"/></circle>
+     <circle r="4" fill="#fff"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M470,57 L578,57"/></circle>
+     <rect x="291" y="6" width="178" height="102" rx="17" fill="none" stroke="#ED1B2D" stroke-width="2"><animate attributeName="stroke-opacity" values="1;.2;1" dur="2.2s" repeatCount="indefinite"/></rect>
+    </g>
+   </svg>
+   <div class="cv-meta">
+    <div><span>Report date</span><b>Dec 1, 2026</b></div>
+    <div><span>My rating</span><b class="sell">SELL</b></div>
+    <div><span>12-month price target</span><b>$975.00</b></div>
+    <div><span>Reference price (Dec 31, 2025)</span><b>$1,009.05</b></div>
+    <div><span>Market price (Nov 30, 2026)</span><b>$1,432.43</b></div>
+    <div><span>Target range</span><b>$900–$1,100</b></div>
+   </div>
+   <p class="cv-q"><b>My view:</b> Grainger earns a 29.8% ROIC and keeps taking share, but my DCF puts fair value at $975. At the Nov 30, 2026 price of $1,432, that is 32% downside, and the stock sits above even my Bull case ($1,171). I rate it <b style="color:var(--bad)">SELL</b>.</p>
+   <div><button class="cv-go" id="cvGo">Start reading →</button></div>
+   <p class="cv-by">Analyst: Vivek Sama · University of Washington Bothell, School of Business · BBUS 452</p>
+  </div>
+  <aside class="cv-toc"><h4>Inside this report</h4><nav id="cvToc"></nav></aside>
+ </div>
+</div>
+<div id="wipe"></div><div id="pbar"></div>
+
 <header class="top">
  <div class="wrap">
   <div class="hdr">
    <div class="brand">
+    <img class="brand-logo" src="data:image/png;base64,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" alt="Grainger logo">
+    <div class="divider"></div>
     <div>
      <h1 class="nm">W.W. Grainger, Inc.</h1>
-     <div class="sub"><b>NYSE: GWW</b><span>Industrials · MRO Distribution</span><span>Student equity research · BBUS 452</span></div>
+     <div class="sub"><b>NYSE: GWW</b><span>Industrials · MRO Distribution</span><span>Independent Equity Research</span></div>
     </div>
    </div>
    <div class="quotes">
     <div class="q"><div class="l">Model reference price</div><div class="v">$1,009.05</div><div class="d">Close 12/31/2025 · valuation date</div></div>
     <div class="q"><div class="l">Market price <span class="tag x">EXT</span></div><div class="v">$1,432.43</div><div class="d">Close 11/30/2026 · delayed</div></div>
-    <div class="q"><div class="l">52-wk range @ 12/31/25</div><div class="v">$893.99–$1,139.15</div><div class="d">Intraday, per workbook</div></div>
-    <div class="q rating"><div class="l">Rating · 12-mo PT</div><div class="v">HOLD · $975</div><div class="d">−3.4% vs ref · range $900–$1,100</div></div>
+    <div class="q"><div class="l">52-wk range @ 11/30/26</div><div class="v">$941.32–$1,521.41</div><div class="d">Fox Business, 11/30/2026</div></div>
+    <div class="q rating"><div class="l">Rating · 12-mo PT</div><div class="v">SELL · $975</div><div class="d">−31.9% vs $1,432.43 · range $900–$1,100</div></div>
     <div class="q"><div class="l">Analyst · Report date</div><div class="v" style="font-size:13px">Vivek Sama</div><div class="d">UW Bothell · BBUS 452 · Dec 1, 2026</div></div>
    </div>
   </div>
@@ -366,7 +488,7 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
 
 <div class="wrap">
  <div class="ribbon">
-  <span><b>Class project</b> for BBUS 452 Financial Modeling, University of Washington Bothell. Excel model and analysis by Vivek Sama; dashboard built with AI assistance from that model. Valuation date and reference price: <b>Dec 31, 2025 ($1,009.05)</b>. Forecasts FY2026E–FY2030E include 2026 guidance (Q3 2026 release, Nov 4, 2026). Market data as of <b>Nov 30, 2026</b> is shown for context only and is <b>not</b> the model's reference price.</span>
+  <span>📅 <b>Date basis.</b> Valuation date and reference price: <b>Dec 31, 2025 ($1,009.05)</b>. Forecasts FY2026E–FY2030E incorporate 2026 guidance (Q3 2026 release, Nov 4, 2026). The rating and upside use the Nov 30, 2026 market price ($1,432.43); the DCF itself is anchored to the Dec 31, 2025 reference.</span>
   <span class="legend-tags"><span class="tag a">A · 10-K actual</span><span class="tag e">E · model forecast</span><span class="tag x">EXT · market data</span><span class="tag r">RES · researched</span><span class="tag j">AJ · analyst judgment</span><span class="tag c">CALC · derived from workbook</span></span>
  </div>
 </div>
@@ -492,9 +614,9 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
    <div class="card s5 hl">
     <h3>Chief Executive Officer <span class="sp"></span><span class="tag r">RES</span></h3>
     <div class="flex" style="align-items:flex-start;margin-top:6px">
-     <div class="logo" style="width:58px;height:58px;font-size:16px">DGM</div>
+     <img src="data:image/jpeg;base64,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" alt="D.G. Macpherson" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--red);box-shadow:0 6px 18px rgba(200,16,46,.4);flex:none">
      <div style="flex:1">
-      <div style="font-size:19px;font-weight:700">D.G. Macpherson</div>
+      <div style="font-size:21px;font-weight:700;margin-top:18px">D.G. Macpherson</div>
       <div class="muted small">Chairman (since Oct 2017) &amp; CEO (since Oct 2016) · age 58</div>
      </div>
     </div>
@@ -610,7 +732,7 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
   <div class="grid g12 mt">
    <div class="card s7"><h3>Direct operating competitors — latest fiscal year <span class="sp"></span><span class="tag r">RES</span></h3>
     <div class="tbl-wrap" style="max-height:none"><table class="ft" id="tbl-peers-op"></table></div>
-    <p class="small muted" style="margin-top:8px">Amazon Business does not disclose segment revenue or margins, so it is shown qualitatively only. Grainger operating margin is reported 13.9% (adjusted 15.0%, excluding the U.K. exit loss).</p>
+    <p class="small muted" style="margin-top:8px">Est. market share = revenue ÷ the ~$200B North American High-Touch MRO market (Grainger Investor Presentation, Mar 2026) <span class="tag c">CALC</span>. Grainger uses its High-Touch N.A. revenue (~$14B, ~7%). Fastenal and MSC shares are slightly overstated because part of their sales is outside North America or outside MRO. Even so, the largest player holds only ~7%, and the four listed firms together hold under 15%. Amazon Business does not disclose segment revenue or margins, so it is shown qualitatively only. Grainger operating margin is reported 13.9% (adjusted 15.0%, excluding the U.K. exit loss).</p>
    </div>
    <div class="card s5"><h3>Positioning map: gross vs operating margin <span class="sp"></span><span class="tag c">CALC</span></h3><p class="cap">Bubble size ∝ revenue</p><div class="ch"><canvas id="ch-pos"></canvas></div></div>
   </div>
@@ -934,8 +1056,8 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
     <li><b>Only P/E ($1,108.48)</b> lands above the reference price, because Grainger's low leverage and tax-efficient earnings make its net income large relative to EBITDA.</li>
    </ul></div>
    <div class="card"><h3>Weighting &amp; conclusion <span class="tag j">AJ</span></h3>
-    <p>We anchor on the <b>exit-multiple DCF</b> ($972.65, −3.6%). It captures Grainger's 29.8% ROIC, its reinvestment runway and the 2026 margin recovery. Relative methods serve as cross-checks and a valuation floor. The workbook's Target Price cell links to the Gordon value, but the memo uses the exit-multiple result as the central case because it connects directly to the comparable-company valuation; Gordon Growth ($1,063.00) is the upper cross-check. Our 12-month target is <b>$975.00</b> (−3.4%), with a recommended range of $900–$1,100.</p>
-    <p>The overlap between the Base DCF range ($844–$1,101), the 52-week trading range ($894–$1,139) and the top of the comps range ($1,108) is centered close to the reference price. That says the stock was <b>roughly fairly valued</b> at year-end 2025, which supports a HOLD rather than a BUY.</p>
+    <p>We anchor on the <b>exit-multiple DCF</b> ($972.65, −3.6%). It captures Grainger's 29.8% ROIC, its reinvestment runway and the 2026 margin recovery. Relative methods serve as cross-checks and a valuation floor. The workbook's Target Price cell links to the Gordon value, but the memo uses the exit-multiple result as the central case because it connects directly to the comparable-company valuation; Gordon Growth ($1,063.00) is the upper cross-check. Our 12-month target is <b>$975.00</b> (−3.4% vs the reference price; −31.9% vs the Nov 30, 2026 price), with a recommended range of $900–$1,100.</p>
+    <p>The overlap between the Base DCF range ($844–$1,101), the 52-week trading range ($894–$1,139) and the top of the comps range ($1,108) is centered close to the reference price. That says the stock was <b>roughly fairly valued</b> at year-end 2025, which supported a HOLD at that date. At the Nov 30, 2026 price the stock sits above every model-based range, which is why the rating is SELL (Recommendation tab).</p>
     <div class="note warn small" style="margin-top:8px">The Nov 30, 2026 market price ($1,432.43, external data) sits above every model-based range on the chart, including the Bull DCF high of $1,327.46. Only the external 11/30/2026 52-week range and the analyst target range reach it. See the Recommendation tab for how this affects the rating.</div>
    </div>
   </div>
@@ -1038,11 +1160,11 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
    <div class="card"><h3>④ WACC × exit EV/EBITDA <span class="sp"></span><span class="tag c">CALC</span></h3><div id="hm-wx"></div><p class="small" id="hm-wx-t"></p></div>
   </div>
   <div class="grid g12 mt">
-   <div class="card s7"><h3>Indirect sensitivity — tornado (exit-multiple DCF) <span class="sp"></span><span class="tag a">WORKBOOK</span></h3><p class="cap">One input moved at a time around the $972.65 Base: growth ±2.0pp, COGS ±0.5pp, WACC ±1.0pp, exit ±2.0x</p><div class="ch"><canvas id="ch-tornado"></canvas></div></div>
-   <div class="card s5"><h3>Key value-driver ranking <span class="sp"></span><span class="tag a">WORKBOOK</span></h3><table class="ft" id="tbl-drivers"></table>
-    <div class="why small"><b>Exit multiple matters most</b> in dollar terms ($257/share across ±2x), because the terminal value is most of the EV. Measured as the response to the same +1% relative change in each input, <b>COGS is the most powerful</b> (−4.0% value), since every 1% of COGS is 0.6% of revenue that falls straight to EBIT. Revenue growth, WACC and exit multiple move value 0.3–0.9%.</div></div>
+   <div class="card s7"><h3>Indirect sensitivity — ±10% change in each driver (exit-multiple DCF) <span class="sp"></span><span class="tag a">WORKBOOK</span></h3><p class="cap">Each input moved by the same ±10% of its Base value, one at a time, around the $972.65 Base. Every value comes from recalculating GWW.xlsx (Base scenario); the balance sheet balances in every case.</p><div class="ch"><canvas id="ch-tornado"></canvas></div></div>
+   <div class="card s5"><h3>Key value-driver ranking (equal ±10% shocks) <span class="sp"></span><span class="tag a">WORKBOOK</span></h3><table class="ft" id="tbl-drivers"></table>
+    <div class="why small"><b>Margins matter most.</b> On equal ±10% shocks, COGS is by far the largest driver (±40% of value), because every point of COGS falls straight to EBITDA and is multiplied by the exit multiple. EBITDA margin (±11%) and the exit multiple (±9%) come next. WACC and revenue growth move value only about ±3% each, since the exit method discounts just five years plus a terminal value. Terminal growth affects only the Gordon cross-check (−5.1% / +5.8%). The biggest risk is business risk (margins), not discount-rate risk.</div></div>
   </div>
-  <div class="card mt"><h3>Indirect sensitivity tables <span class="sp"></span><span class="tag a">WORKBOOK</span></h3><table class="ft" id="tbl-indirect"></table></div>
+  <div class="card mt"><h3>Workbook's original indirect tests (different shock sizes, kept for reference) <span class="sp"></span><span class="tag a">WORKBOOK</span></h3><table class="ft" id="tbl-indirect"></table></div>
  </div>
 </section>
 
@@ -1061,15 +1183,15 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
    <div class="card hl" style="text-align:center">
     <div class="small muted" style="text-transform:uppercase;letter-spacing:1px">Rating — this report</div>
     <div id="gauge"></div>
-    <div class="rating-big">HOLD</div>
+    <div class="rating-big">SELL</div>
     <div class="pt-row" style="justify-content:center">
      <div class="it"><div class="l">12-mo price target</div><div class="v">$975.00</div></div>
-     <div class="it"><div class="l">vs ref $1,009.05</div><div class="v neg">−3.4%</div></div>
+     <div class="it"><div class="l">vs $1,432.43 (11/30/26)</div><div class="v neg">−31.9%</div></div>
      <div class="it"><div class="l">Range</div><div class="v">$900–$1,100</div></div>
-     <div class="it"><div class="l">Horizon</div><div class="v">12 mo</div></div>
+     <div class="it"><div class="l">Horizon</div><div class="v">12 mo · to Dec 2027</div></div>
     </div>
-    <p class="small muted" style="margin-top:10px">Central method: exit-multiple DCF ($972.65). Gordon Growth ($1,063.00) is the upper cross-check. Rating bands (analyst convention): BUY above +15% expected return, HOLD −10% to +15%, SELL below −10%. Adding the roughly 0.9% dividend yield to the −3.4% price change gives an expected total return of about −2.5%, inside the HOLD band.</p>
-    <p class="small muted">Needle: this report (HOLD). Dashed marker: street consensus Hold (3 Strong Buy, 0 Buy, 14 Hold, 2 Sell, 0 Strong Sell; S&amp;P Global via StockAnalysis, Oct 2026) <span class="tag x">EXT</span>.</p>
+    <p class="small muted" style="margin-top:10px">Central method: exit-multiple DCF ($972.65). Gordon Growth ($1,063.00) is the upper cross-check. Rating bands (analyst convention): BUY above +15% expected return, HOLD −10% to +15%, SELL below −10%. Against the Nov 30, 2026 price of $1,432.43, the $975 target implies −31.9%; adding the 0.7% dividend yield gives an expected total return of about −31%, well inside the SELL band. At the Dec 31, 2025 valuation date ($1,009.05) the same target implied −3.4%, a HOLD. The stock's 42% rise in 2026 is what moves the call to SELL. Even rolling the $975 value forward a full year at the 6.66% WACC (about $1,040) leaves it about 27% below today's price, so the SELL does not depend on the older valuation date.</p>
+    <p class="small muted">Needle: this report (SELL). Dashed marker: street consensus Hold (3 Strong Buy, 0 Buy, 14 Hold, 2 Sell, 0 Strong Sell; S&amp;P Global via StockAnalysis, Oct 2026) <span class="tag x">EXT</span>.</p>
    </div>
    <div class="card">
     <h3>Price history and analyst price targets <span class="sp"></span><span class="tag x">EXT</span></h3>
@@ -1092,7 +1214,7 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
    <div class="grid g3">
     <div><div class="big-num">$1,432.43</div><div class="small muted">GWW close, Nov 30, 2026 (Morningstar delayed quote). This is +42.0% vs the $1,009.05 model reference price.</div></div>
     <div><p class="small" style="margin-top:0">The stock has rerated sharply during 2026 on stronger results: Q3 sales rose 11.3%, adjusted EPS +22.8%, and full-year adjusted EPS guidance was raised to $47.00–$48.00. The model already includes this recovery (FY2026E revenue $19,898M; EBIT margin 16.0%). At $1,432.43, GWW trades at <b>30.6×</b> the model's FY2026E EPS of $46.81, vs 28.5× trailing at year-end 2025.</p></div>
-    <div><p class="small" style="margin-top:0"><b class="amb">Implication:</b> the current price is 46.9% above our $975 target and 22.3% above even the Bull-case exit-multiple value ($1,171.48). The HOLD rating applies at the valuation date. <b>Re-struck at the Nov 30, 2026 price with unchanged assumptions, the model would indicate SELL / underweight.</b> A rating refresh should first roll the valuation date forward and update the WACC and terminal assumptions, which this academic model does not do.</p></div>
+    <div><p class="small" style="margin-top:0"><b class="amb">Implication:</b> the current price is 46.9% above our $975 target and 22.3% above even the Bull-case exit-multiple value ($1,171.48). At the Dec 31, 2025 valuation date the call was HOLD. <b>At the Nov 30, 2026 price the model points to SELL, and that is this report's rating.</b> The valuation date is not rolled forward: the target is the model's Base-case value. As a check, carrying $975 forward one year at the 6.66% WACC gives about $1,040, still about 27% below $1,432.43.</p></div>
    </div>
   </div>
  </div>
@@ -1107,7 +1229,7 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
 
  <div class="pane" id="x-thesis">
   <div class="card hl"><h3>Final investment thesis</h3>
-   <p style="font-size:15.5px;line-height:1.65">Grainger is a high-quality share-taker in a fragmented, ~$200B North American MRO market. It earns a <b>29.8% ROIC against a 6.66% WACC</b> and has grown revenue at an <b>8.3% CAGR</b> (FY2021–25), while returning $6.4B to shareholders. Our central valuation, the Base-case exit-multiple DCF, values the shares at <b>$972.65</b> vs the <b>$1,009.05</b> reference price; the Gordon Growth DCF (<b>$1,063.00</b>) is the upper cross-check. The 2025 margin dip was mostly a one-time $196M U.K. charge, and 2026 guidance confirms a recovery to a ~16% operating margin, but this recovery is already embedded in the forecast. Comparable-company ($518–$1,108) and precedent ($441–$804) ranges do not support a higher value. We rate GWW <b>HOLD</b> with a 12-month target of <b>$975</b> (−3.4% vs the reference price; recommended range $900–$1,100).</p>
+   <p style="font-size:15.5px;line-height:1.65">Grainger is a high-quality share-taker in a fragmented, ~$200B North American MRO market. It earns a <b>29.8% ROIC against a 6.66% WACC</b> and has grown revenue at an <b>8.3% CAGR</b> (FY2021–25), while returning $6.4B to shareholders. Our central valuation, the Base-case exit-multiple DCF, values the shares at <b>$972.65</b> vs the <b>$1,009.05</b> reference price; the Gordon Growth DCF (<b>$1,063.00</b>) is the upper cross-check. The 2025 margin dip was mostly a one-time $196M U.K. charge, and 2026 guidance confirms a recovery to a ~16% operating margin, but this recovery is already embedded in the forecast. Comparable-company ($518–$1,108) and precedent ($441–$804) ranges do not support a higher value. We rate GWW <b>SELL</b> with a 12-month target of <b>$975</b> (−31.9% vs the Nov 30, 2026 price of $1,432.43; recommended range $900–$1,100). At the Dec 31, 2025 valuation date the same target implied −3.4%, a HOLD. The 2026 rerating has run ahead of fundamentals the model already includes.</p>
   </div>
   <div class="grid g3 mt">
    <div class="card"><h3>Strategic strengths</h3><ul>
@@ -1130,12 +1252,11 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
    </ul></div>
   </div>
   <div class="grid g2 mt">
-   <div class="card"><h3>What would make us more positive (→ BUY)</h3><ul>
-    <li>A pullback below about $845, where the $975 target would offer more than 15% upside</li>
+   <div class="card"><h3>What would make us more positive (→ HOLD or BUY)</h3><ul><li>A pullback below about $1,083, where the $975 target is within 10% (HOLD), or below about $845, where it offers more than 15% upside (BUY)</li>
     <li>Evidence that operating margin can hold above 16.5% (Bull-case trajectory)</li>
     <li>Cash cycle improvement toward 87 days, releasing $250M+ of working capital</li>
    </ul></div>
-   <div class="card"><h3>What would make us more negative (→ SELL)</h3><ul>
+   <div class="card"><h3>What would confirm or deepen the SELL</h3><ul>
     <li>Industrial recession signs (Bear case: −2% revenue in FY2027E)</li>
     <li>Gross margin below 38.5% from price competition or tariffs</li>
     <li>Price remaining well above the Bull-case value without upward forecast revisions (the current situation)</li>
@@ -1144,13 +1265,12 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
  </div>
 </section>
 
-<footer class="foot">
- <details class="srcbox">
-  <summary>Sources &amp; methodology</summary>
-  <div class="srcbody">
- <div class="grid g2">
+</main>
+<footer class="wrap rpt"><div class="card ai-card" style="margin-bottom:12px"><div><b style="color:#dfe3ee">AI use.</b> All valuation numbers come from my GWW Excel workbook (three-statement model, DCF, comps, precedents, scenarios and sensitivities). ChatGPT for Excel helped build the workbook's Scenario Analysis layout, sensitivity tables and football field, which I reviewed and checked against the model. Claude (Anthropic) built this HTML dashboard from my workbook and written analysis, replicated the workbook formulas for the CALC items, ran the ±10% sensitivity tests by recalculating the workbook, and helped look up market data (Nov 30, 2026 price, analyst targets, market statistics). I chose the assumptions, checked the outputs against the workbook, and wrote the investment conclusions.</div></div><details class="srcbox">
+ <summary>Sources, methodology &amp; AI use</summary>
+ <div class="srcbody"><div class="grid g2">
   <div><b style="color:#dfe3ee">Sources</b>
-   <ol>
+  <ol>
     <li><b>GWW.xlsx</b>: author's financial model (historical statements from SEC EDGAR 10-K data; forecasts, DCF, comps, precedents, scenarios, sensitivities, football field). Primary source for all valuation figures.</li>
     <li>Author's <i>Grainger Financial Ratio Executive Summary</i> and <i>GWW Corporate Business Strategy</i> worksheet (Oct 2026).</li>
     <li>W.W. Grainger <a href="https://s1.q4cdn.com/422144722/files/doc_financials/2025/ar/2025-GWW-Annual-Report.pdf" target="_blank" rel="noopener">2025 Annual Report / Form 10-K</a> (filed Feb 19, 2026): segments, geography, end-markets, U.K. exit, executive officers.</li>
@@ -1161,17 +1281,14 @@ table.pm td span{display:inline-block;min-width:34px;padding:2px 8px;border-radi
     <li>Market statistics: Fox Business GWW quote (Nov 30, 2026: shares outstanding, float, TTM EPS, average volume, 52-week range); StockAnalysis GWW statistics (Oct 2026: 5-year beta, ownership, short interest, book value per share, S&amp;P Global rating mix).</li>
     <li>Price history: Yahoo Finance monthly closes, Dec 2025 to Oct 2026. Analyst targets: Oppenheimer (Nov 5, 2026), BofA Securities (Oct 23, 2026), MarketBeat consensus (late Nov 2026).</li>
    </ol></div>
-  <div><b style="color:#dfe3ee">Methodology &amp; disclosures</b>
-   <p>Valuation date is Dec 31, 2025, with a reference price of $1,009.05 (workbook). Forecasts FY2026E–FY2030E are the workbook's Base/Bull/Bear cases. Items tagged <span class="tag c">CALC</span> are derived by applying the workbook's own formulas (the replication reproduced <span id="chk-n"></span> workbook outputs exactly). Researched items <span class="tag r">RES</span> come from company filings and are labeled with their period. Analyst-judgment items <span class="tag j">AJ</span> are qualitative assessments. Analyst price targets, the street rating mix and the market statistics are external context (EXT) from the cited providers and are not used in the valuation. Competitor market shares and deal premiums are not shown because no reliable source was available.</p>
-   <p>This is an academic project for BBUS 452 Financial Modeling, University of Washington Bothell. It is not investment advice, and the price target is an independent academic estimate, not analyst consensus.</p>
-   <p class="dim">The Grainger name is a trademark of W.W. Grainger, Inc., used here only to identify the company analyzed. This report is independent academic work and is not affiliated with, sponsored by or endorsed by W.W. Grainger, Inc.</p>
-   <p class="dim">Prepared by Vivek Sama · Report date Dec 1, 2026 · Built as a single self-contained HTML file (charts: Chart.js 4.4.7, embedded).</p>
+  <div><b style="color:#dfe3ee">Methodology</b>
+   <p>Valuation date is Dec 31, 2025, with a reference price of $1,009.05 (workbook). Forecasts FY2026E–FY2030E are the workbook's Base, Bull and Bear cases. Items tagged CALC apply the workbook's own formulas. RES items come from company filings and are labeled with their period. AJ items are my qualitative assessments. Analyst price targets, the street rating mix and the market statistics are external context (EXT) and are not used in the valuation.</p>
+   
+   <p>Academic project for BBUS 452 Financial Modeling, University of Washington Bothell. Not investment advice. The Grainger name and logo are trademarks of W.W. Grainger, Inc., used only to identify the company analyzed. CEO photo supplied by the analyst; property of W.W. Grainger, Inc.</p>
+   <p>Prepared by Vivek Sama · Report date Dec 1, 2026 · Single self-contained HTML file (charts: Chart.js 4.4.7, embedded).</p>
   </div>
- </div>
-</div>
- </details>
-</footer>
-</main>
+ </div></div>
+</details></footer>
 
 <script>/* Chart.js v4.4.7 (MIT License) — embedded so the report works offline */
 /**
@@ -1340,8 +1457,8 @@ R['c-strat']=function(){
   if(once.strat) return; once.strat=1;
   const ev=[['Q2 2020','div','Fabory divested','Exited Netherlands-based fastener distributor (non-core).'],['Q3 2020','div','Grainger China divested','Exited China to focus on core markets.'],
     ['Q4 2022','div','Cromwell software sub sold','Divested Cromwell\'s enterprise software subsidiary ($21M gain, excluded from adjusted results).'],['Q4 2023','div','E&R Industrial Sales divested','$26M loss in High-Touch N.A. (excluded from adjusted results).'],
-    ['Dec 17, 2025','div','U.K. exit completed','Sale of Cromwell ($186M loss) and closure of Zoro U.K. ($10M). Concentrates capital on North America and Japan.'],
-    ['Jan 2026','inv','Moody\'s upgrade to A1','Senior unsecured rating raised from A2 to A1 (stable).'],['2026','inv','Portland DC','New High-Touch distribution center adds Pacific Northwest capacity.'],
+    ['Late 2025','inv','Moody\'s upgrade to A1','Senior unsecured rating raised from A2 to A1 (stable).'],['Dec 17, 2025','div','U.K. exit completed','Sale of Cromwell ($186M loss) and closure of Zoro U.K. ($10M). Concentrates capital on North America and Japan.'],
+    ['2026','inv','Portland DC','New High-Touch distribution center adds Pacific Northwest capacity.'],
     ['Q3 2026','acq','Adroit Worldwide Media assets','Acquired technology assets. $215M cash paid for business acquisition (YTD Q3 2026), with $8M of transaction costs excluded from adjusted results.'],
     ['2027/2028','inv','Houston DC','Planned new DC; part of the ~$600M per year capex plan through 2028.']];
   const kn={div:'Divestiture',acq:'Acquisition',inv:'Investment / milestone'}, kc={div:C.c4,acq:C.good,inv:C.c5};
@@ -1369,8 +1486,8 @@ R['i-struct']=function(){
 R['i-comp']=function(){
   const P=D.peers_op.rows;
   if(!once.comp){ once.comp=1;
-    el('tbl-peers-op').classList.add('wrap'); el('tbl-peers-op').innerHTML=tableHTML(['Company','Fiscal year','Revenue','Growth','Gross margin','Op. margin','Model'],
-      P.map((p,i)=>({cls:i===0?'hl':'',c:[`<b>${p.name}</b> <span class="dim">${p.t}</span>`,p.fy,$m(p.rev,1).replace('.0m','m'),spct(p.g),pct(p.gm),pct(p.om)+(p.om_adj?`<br><span class="dim small">adj ${pct(p.om_adj)}</span>`:''),`<span class="small" style="white-space:normal">${p.model}</span>`]}))
+    el('tbl-peers-op').classList.add('wrap'); el('tbl-peers-op').innerHTML=tableHTML(['Company','Fiscal year','Revenue · est. share','Growth','Gross margin','Op. margin','Model'],
+      P.map((p,i)=>({cls:i===0?'hl':'',c:[`<b>${p.name}</b> <span class="dim">${p.t}</span>`,p.fy,$m(p.rev,1).replace('.0m','m')+'<br><span class="small" style="color:#ff8a94">~'+(i===0?pct(D.mkt.hts_rev/D.mkt.hts_tam)+' (High-Touch)':pct(p.rev/1000/D.mkt.hts_tam))+' share</span>',spct(p.g),pct(p.gm),pct(p.om)+(p.om_adj?`<br><span class="dim small">adj ${pct(p.om_adj)}</span>`:''),`<span class="small" style="white-space:normal">${p.model}</span>`]}))
       .concat([{c:['<b>Amazon Business</b> <span class="dim">AMZN</span>','—','N/D','N/D','N/D','N/D','<span class="small">Online marketplace; price transparency on standard items</span>']}]));
     const pm=[['Grainger',['H','H','H','M','H']],['Fastenal',['M','H','M','M','H']],['MSC Industrial',['M','M','M','M','L']],['Global Industrial',['L','L','M','H','L']],['Amazon Business',['H','L','H','H','N']]];
     el('tbl-pm').innerHTML='<thead><tr><th>Company</th><th>Scale &amp; assortment</th><th>Service / inventory solutions</th><th>Digital capability</th><th>Price competitiveness</th><th>Profitability</th></tr></thead><tbody>'+
@@ -1839,14 +1956,14 @@ R['v-sens']=function(){
   hmGM(); el('hm-gm-m').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; HGM=b.dataset.v; el('hm-gm-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); hmGM(); });
   s=heat('hm-wx',e.wacc_exit.rows,e.wacc_exit.cols,e.wacc_exit.vals,w,v=>mx(v,1),2,2,'WACC ↓ · exit →',(r,c)=>`WACC ${pct(r,2)}, exit ${mx(c,2)}`);
   el('hm-wx-t').innerHTML=`In the exit method, WACC only discounts five years of cash flow and the terminal value, so it matters less than the multiple: ±1pp WACC moves value by about ±5%, while ±2x moves it by ±13%. Range ${px(s.mn)}–${px(s.mxv)}.`;
-  const I=D.indirect_wb, base=I['WACC'].px[1];
-  const order=[...D.drivers].sort((a,b)=>a.rank-b.rank); const key={Revenue:'Revenue growth',COGS:'COGS / revenue',WACC:'WACC','Exit multiple':'Exit EV/EBITDA'};
-  const fmtIn={Revenue:v=>(v>=0?'+':MINUS)+Math.abs(v*100).toFixed(1)+'pp',COGS:v=>pct(v,1),WACC:v=>pct(v,2),'Exit multiple':v=>mx(v,2)};
-  const lab=order.map(o=>{ const x=I[key[o.name]]; return `${o.name} (${fmtIn[o.name](x.inputs[0])} ↔ ${fmtIn[o.name](x.inputs[2])})`; });
-  const lo=order.map(o=>Math.min(...I[key[o.name]].px)), hi=order.map(o=>Math.max(...I[key[o.name]].px));
-  mk('ch-tornado',{type:'bar',data:{labels:lab,datasets:[{label:'Downside',data:lo.map(v=>[v,base]),backgroundColor:alpha(C.bad,.8)},{label:'Upside',data:hi.map(v=>[base,v]),backgroundColor:alpha(C.good,.8)}]},
-    options:{indexAxis:'y',scales:{x:{min:800,max:1150,stacked:false,ticks:{callback:v=>'$'+num(v)}},y:{stacked:true,grid:{display:false}}},plugins:{refl:{lines:[{v:base,color:'#fff',label:'Base '+px(base),dash:[3,3]},{v:REF,color:C.gold,label:'Ref',pos:'bottom'}]},barlbl:{fmt:v=>''},tooltip:{callbacks:{label:c=>{const v=c.datasetIndex?c.raw[1]:c.raw[0]; return `${c.dataset.label}: ${px(v)} (${spct(v/base-1)} vs base)`;}}}}}});
-  el('tbl-drivers').innerHTML=tableHTML(['Driver','Downside','Upside','Abs. impact','Rank','Δ/+1% input'],order.map(o=>({cls:o.rank===1?'hl':'',c:[o.name,spct(o.down),spct(o.up),px(o.abs),'#'+o.rank,spct(o.rel,2)]})));
+const SENS10={base:972.65,gbase:1063.0,rows:[{n:'COGS / revenue',lab:'COGS 54.5% ↔ 66.6% of revenue (FY26E)',dn:1361.99,up:583.3},{n:'EBITDA margin',lab:'EBITDA margin 15.8% ↔ 19.3% (FY26E)',dn:862.91,up:1082.39},{n:'Exit EV/EBITDA',lab:'Exit multiple 11.74x ↔ 14.34x',dn:888.84,up:1056.46},{n:'WACC',lab:'WACC 6.00% ↔ 7.33%',dn:1002.87,up:943.51},{n:'Revenue growth',lab:'Growth 9.8% ↔ 12.0% (FY26E; every year ×0.9 / ×1.1)',dn:944.1,up:1001.87}],tg:{dn:1008.26,up:1124.74}};
+  const T=SENS10, base=T.base, I=D.indirect_wb;
+  const lab=T.rows.map(r=>r.lab);
+  const lo=T.rows.map(r=>Math.min(r.dn,r.up)), hi=T.rows.map(r=>Math.max(r.dn,r.up));
+  mk('ch-tornado',{type:'bar',data:{labels:lab,datasets:[{label:'Lower value',data:lo.map(v=>[v,base]),backgroundColor:alpha(C.bad,.8)},{label:'Higher value',data:hi.map(v=>[base,v]),backgroundColor:alpha(C.good,.8)}]},
+    options:{indexAxis:'y',scales:{x:{min:500,max:1450,stacked:false,ticks:{callback:v=>'$'+num(v)}},y:{stacked:true,grid:{display:false}}},plugins:{refl:{lines:[{v:base,color:'#fff',label:'Base '+px(base),dash:[3,3]},{v:D.mktpx.price,color:C.c5,label:'11/30/26 price',pos:'bottom'}]},barlbl:{fmt:v=>Math.abs(v-base)<0.01?'':px(v,0)},tooltip:{callbacks:{label:c=>{const v=c.datasetIndex?c.raw[1]:c.raw[0]; return `${c.dataset.label}: ${px(v)} (${spct(v/base-1)} vs base)`;}}}}}});
+  const ranked=[...T.rows].sort((a,b)=>Math.abs(b.up-b.dn)-Math.abs(a.up-a.dn));
+  el('tbl-drivers').innerHTML=tableHTML(['Driver (±10%)','−10% input','+10% input','Spread','Rank'],ranked.map((r,i)=>({cls:i===0?'hl':'',c:[r.n,`${px(r.dn)}<br><span class="dim small">${spct(r.dn/base-1)}</span>`,`${px(r.up)}<br><span class="dim small">${spct(r.up/base-1)}</span>`,px(Math.abs(r.up-r.dn)),'#'+(i+1)]})).concat([{c:['Terminal growth (Gordon only)',`${px(T.tg.dn)}<br><span class="dim small">${spct(T.tg.dn/T.gbase-1)}</span>`,`${px(T.tg.up)}<br><span class="dim small">${spct(T.tg.up/T.gbase-1)}</span>`,px(T.tg.up-T.tg.dn),'—']}]));
   el('tbl-indirect').innerHTML=tableHTML(['Driver','Input ↓','Base','Input ↑','Price ↓','Base price','Price ↑','Change ↓','Change ↑'],Object.entries(I).map(([k,x])=>{ const f={'Revenue growth':v=>(v>=0?'+':MINUS)+Math.abs(v*100).toFixed(1)+'pp','COGS / revenue':v=>pct(v,1),'WACC':v=>pct(v,2),'Exit EV/EBITDA':v=>mx(v,2)}[k];
     return {c:[k,...x.inputs.map(f),...x.px.map(v=>px(v)),spct(x.chg[0]),spct(x.chg[2])]}; }));
 };
@@ -1856,13 +1973,13 @@ function gauge(){ const cx=160,cy=150,r=118, zones=[['STRONG SELL','#8f2a25'],['
   let s=`<svg viewBox="0 0 320 185" width="100%" style="max-width:330px;display:block;margin:6px auto 0">`;
   zones.forEach((z,i)=>{ const a0=Math.PI+i*Math.PI/5+0.012, a1=Math.PI+(i+1)*Math.PI/5-0.012; const p=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];
     const [x0,y0]=p(a0,r),[x1,y1]=p(a1,r),[x2,y2]=p(a1,r-26),[x3,y3]=p(a0,r-26);
-    s+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} L${x2},${y2} A${r-26},${r-26} 0 0 0 ${x3},${y3} Z" fill="${z[1]}" opacity="${z[0]==='HOLD'?1:.55}"/>`;
+    s+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} L${x2},${y2} A${r-26},${r-26} 0 0 0 ${x3},${y3} Z" fill="${z[1]}" opacity="${z[0]==='SELL'?1:.55}"/>`;
     const am=(a0+a1)/2, [lx,ly]=p(am,r+12); s+=`<text x="${lx}" y="${ly}" fill="#aab2c5" font-size="8.5" font-family="IBM Plex Mono" text-anchor="middle" font-weight="600">${z[0]}</text>`; });
   { const mix=STREET.mix, n=mix.sb+mix.b+mix.h+mix.s+mix.ss, score=(5*mix.sb+4*mix.b+3*mix.h+2*mix.s+mix.ss)/n, a=Math.PI+(score-0.5)*Math.PI/5;
     const q=(rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)], [x0,y0]=q(r-34),[x1,y1]=q(r+4),[xl,yl]=q(r+26);
     s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><text x="${xl+5}" y="${yl+3}" fill="#fff" font-size="8.5" font-family="IBM Plex Mono" text-anchor="start" font-weight="700">Street: Hold</text><title>Street consensus Hold: average score ${score.toFixed(2)} of 5 (${n} ratings)</title>`; }
   s+=`<g id="needle" style="transform-origin:${cx}px ${cy}px;transform:rotate(-90deg);transition:transform 1.4s cubic-bezier(.2,.9,.25,1.15)"><path d="M${cx-5},${cy} L${cx},${cy-r+18} L${cx+5},${cy} Z" fill="#fff"/></g><circle cx="${cx}" cy="${cy}" r="9" fill="#111114" stroke="${C.c1}" stroke-width="2"/></svg>`;
-  el('gauge').innerHTML=s; requestAnimationFrame(()=>setTimeout(()=>{ const n=el('needle'); if(n) n.style.transform='rotate(0deg)'; },80)); }
+  el('gauge').innerHTML=s; requestAnimationFrame(()=>setTimeout(()=>{ const n=el('needle'); if(n) n.style.transform='rotate(-36deg)'; },80)); }
 R['x-rec']=function(){
   gauge(); fan2(); scenCards('rec-cards');
   const months=['Dec-25','Jan-26','Feb-26','Mar-26','Apr-26','May-26','Jun-26','Jul-26','Aug-26','Sep-26','Oct-26','Nov-26','Dec-26'];
@@ -1878,7 +1995,7 @@ R['x-rec']=function(){
   if(once.rec) return; once.rec=1;
   const wts={Bear:.25,Base:.5,Bull:.25}; const evg=sum(sc.map(s=>wts[s]*ENG[s].px_g)), evx=sum(sc.map(s=>wts[s]*D.scen_wb.px_x[s]));
   el('tbl-rr').innerHTML=tableHTML(['Scenario','Weight (AJ)','Gordon (cross-check)','vs ref','Exit (conclusion)','vs ref'],sc.map((s,i)=>({c:[`<span style="color:${SC_COL[s]}">${s}</span>`,pct(wts[s],0),px(g[i]),spct(updn(g[i])),px(x[i]),spct(updn(x[i]))]})).concat([{cls:'hl',c:['Probability-weighted','100%',px(evg),spct(updn(evg)),px(evx),spct(updn(evx))]}]));
-  el('rr-text').innerHTML=`<b>Asymmetry:</b> the conclusion uses the exit-multiple column. On that basis the Bull case offers ${spct(updn(x[2]))} from the reference price while the Bear case risks ${spct(updn(x[0]))}. The probability-weighted exit value is ${px(evx)} (${spct(updn(evx))}), close to the $975 target. The Gordon column (${px(evg)}, ${spct(updn(evg))}) is shown as a cross-check only. Risk and reward are balanced to slightly negative, which supports a HOLD rather than a BUY. Weights are an analyst judgment.`;
+  el('rr-text').innerHTML=`<b>Asymmetry:</b> the conclusion uses the exit-multiple column. On that basis the Bull case offers ${spct(updn(x[2]))} from the reference price while the Bear case risks ${spct(updn(x[0]))}. The probability-weighted exit value is ${px(evx)} (${spct(updn(evx))}), close to the $975 target. The Gordon column (${px(evg)}, ${spct(updn(evg))}) is shown as a cross-check only. From the 12/31/2025 reference, risk and reward were balanced (a HOLD at that date). From the Nov 30, 2026 price of ${px(D.mktpx.price)}, even the Bull case is ${spct(x[2]/D.mktpx.price-1)} lower and the probability-weighted value is ${spct(evx/D.mktpx.price-1)} lower, so every scenario supports SELL. Weights are an analyst judgment.`;
   const V=[['DCF — exit multiple (price target basis)',dcf.px_x,dcf.px_x,'Primary anchor: central case; target $975'],['Recommended target range',900,1100,'Memo range around the $975 target'],['DCF — perpetual growth',dcf.px_g,dcf.px_g,'Upper cross-check'],['DCF — Base range (exit ±2x)',D.ff[2].low,D.ff[2].high,'Terminal-multiple uncertainty'],['DCF — Bull range',D.ff[3].low,D.ff[3].high,'Upside case'],
     ['Comparable companies',D.ff[0].low,D.ff[0].high,'Cross-check (peers lower-margin)'],['Precedent transactions',D.ff[1].low,D.ff[1].high,'Floor (smaller, cyclical targets)'],['52-week range at 12/31/2025',D.ff[4].low,D.ff[4].high,'Market context']];
   el('tbl-valsum').innerHTML=tableHTML(['Method','Low','High','Midpoint','Mid vs ref','Role in conclusion'],V.map((v,i)=>({cls:i===0?'hl':'',c:[v[0],px(v[1]),px(v[2]),px((v[1]+v[2])/2),spct(updn((v[1]+v[2])/2)),`<span class="small" style="font-family:var(--sans);color:var(--muted)">${v[3]}</span>`],style:[,,,,,'text-align:left']})));
@@ -1891,7 +2008,7 @@ R['x-cat']=function(){
   el('catalysts').innerHTML=K.map((k,i)=>`<div class="cat"><div><div class="when">${k[0]}</div><span class="chip up" style="margin-top:6px">${k[3]}</span></div><div><h4>${i+1}. ${k[1]}</h4><div class="small">${k[2]}</div></div></div>`).join('');
   const RK=[['Industrial downturn','H','M','Bear case: FY2027E revenue −2.0%, gross margin 38.0%; value $742–$840 per share (−17% to −26%).','Diversified end-markets (government, healthcare); 65% variable costs; 0.69x net leverage allows counter-cyclical buybacks.'],
     ['Price competition &amp; digital substitution','H','M','−100bps gross margin ≈ −$199M EBIT on FY2026E (≈ −$3.12 EPS). COGS is the most powerful driver (−4.0% value per +1%).','KeepStock/EDI integration; Endless Assortment captures price-sensitive buyers; service-based differentiation.'],
-    ['Valuation / multiple compression','H','H','Exit multiple ±2x moves value ±$129/share. On Nov 30, 2026 the price ($1,432.43) sits above all model ranges.','Disciplined entry: the HOLD rating means no new purchases above the PT; size positions to the Base DCF.'],
+    ['Valuation / multiple compression','H','H','Exit multiple ±2x moves value ±$129/share. On Nov 30, 2026 the price ($1,432.43) sits above all model ranges.','Discipline: the SELL rating means trimming or avoiding the stock above the target; size any position to the Base DCF value.'],
     ['Tariff, freight &amp; labor inflation','M','M','−10bps gross margin ≈ −$20M EBIT; +5% SG&amp;A ≈ −$219M EBIT (FY2026E).','Pass-through pricing; LIFO; 5,000+ supplier sourcing flexibility; DC automation.'],
     ['Execution &amp; leadership transition','L','L','Interim CFO in 2026; DC start-up costs; Adroit technology integration.','Long-tenured CEO (~10 yrs); proven capital-allocation framework.']];
   const sv={H:'HIGH',M:'MED',L:'LOW'};
@@ -1923,9 +2040,51 @@ document.addEventListener('click',e=>{ const b=e.target.closest('.seg.scen butto
 function csv(id){ const t=el(id); const rows=[...t.querySelectorAll('tr')].map(r=>[...r.children].map(c=>'"'+c.innerText.replace(/−/g,'-').replace(/"/g,'""').trim()+'"').join(','));
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})); a.download='GWW_'+id.replace('tbl-','')+'.csv'; a.click(); }
 document.querySelectorAll('table.ft').forEach(t=>{ if(!t.closest('.tbl-wrap')){ const w=document.createElement('div'); w.className='tbl-wrap auto'; t.parentNode.insertBefore(w,t); w.appendChild(t);} });
-el('chk-n').textContent=D.eng_checks.passed+' of '+D.eng_checks.n;
-(function init(){ const h=location.hash.slice(1); const p=h&&el(h); if(p&&p.classList.contains('pane')){ showTab(p.closest('section.tab').id,h); } else { showTab('t1','c-ov'); history.replaceState(null,'',location.pathname+location.search); } window.addEventListener('load',()=>setTimeout(()=>window.scrollTo(0,0),0)); })();
+(function init(){ const h=location.hash.slice(1); const p=h&&el(h); if(p&&p.classList.contains('pane')){ showTab(p.closest('section.tab').id,h); } else showTab('t1','c-ov'); })();
 
 </script>
+<script>
+/* ===== cover page, transitions and count-up (added Dec 2026) ===== */
+(function(){
+ const $q=s=>document.querySelector(s),$a=s=>[...document.querySelectorAll(s)];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const runBar=()=>{const b=$q('#pbar');b.classList.remove('run');void b.offsetWidth;b.classList.add('run');};
+ const wipe=()=>{if(reduce)return;const w=$q('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');};
+ function countUp(root){ if(reduce) return; root.querySelectorAll('.kpi .v').forEach(el=>{
+   if(el.querySelector('*')) return; const orig=el.dataset.orig||el.textContent; el.dataset.orig=orig;
+   const nums=[...orig.matchAll(/\d[\d,]*\.?\d*/g)]; if(!nums.length) return; const t0=performance.now(),dur=900;
+   const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);let out='',last=0;
+     nums.forEach(m=>{const raw=m[0],v=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').length,cur=v*e;
+       out+=orig.slice(last,m.index)+(raw.includes(',')?cur.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):cur.toFixed(dec));last=m.index+raw.length;});
+     el.textContent=out+orig.slice(last); if(k<1) requestAnimationFrame(step); else el.textContent=orig;};
+   requestAnimationFrame(step); }); }
+ const TABS=$a('.tab-btn').map(b=>b.dataset.tab);
+ const _showSub=showSub,_showTab=showTab;
+ showSub=function(tabId,subId,push){ _showSub(tabId,subId,push); const p=document.getElementById(subId); if(!p) return;
+   p.classList.remove('fx'); void p.offsetWidth; p.classList.add('fx'); countUp(p); };
+ showTab=function(tabId,subId){ const old=$q('section.tab.active'); _showTab(tabId,subId);
+   const s=document.getElementById(tabId); if(!s||!old||old.id===tabId||reduce) return;
+   const dir=TABS.indexOf(tabId)>TABS.indexOf(old.id)?'in-r':'in-l'; s.classList.remove('in-r','in-l'); void s.offsetWidth; s.classList.add(dir);
+   const p=s.querySelector('.pane.active'); if(p) countUp(p); };
+ document.getElementById('tabs').addEventListener('click',e=>{ if(e.target.closest('.tab-btn')) runBar(); },true);
+ $a('.subnav').forEach(n=>n.addEventListener('click',e=>{ if(e.target.closest('.sub-btn')) runBar(); },true));
+ /* cover */
+ const cover=$q('#cover'), logo=$q('.brand-logo');
+ if(logo) $q('#cvLogo').src=logo.src; else $q('#cvLogo').remove();
+ $q('#cvToc').innerHTML=$a('.tab-btn').map((b,i)=>{const t=b.dataset.tab,name=b.textContent.replace(/^\s*\d+/,'').trim();
+   const subs=$a(`#${t} .sub-btn`);
+   return `<details><summary><a class="tt" data-t="${t}"><em>${String(i+1).padStart(2,'0')}</em>${name}</a>${subs.length?'<span class="chev">›</span>':''}</summary>`+subs.map(x=>`<a class="ts" data-t="${t}" data-s="${x.dataset.sub}">${x.textContent}</a>`).join('')+'</details>';}).join('');
+ function openApp(t,s){ wipe(); cover.classList.add('leave');
+   setTimeout(()=>{ cover.classList.add('gone'); cover.classList.remove('leave'); document.body.classList.remove('on-cover');
+     _showTab(t||'t1',s); const sec=document.getElementById(t||'t1'); const p=sec&&sec.querySelector('.pane.active'); if(p){p.classList.remove('fx');void p.offsetWidth;p.classList.add('fx');countUp(p);}
+     window.scrollTo(0,0); runBar(); }, reduce?0:470); }
+ function showCover(){ wipe(); setTimeout(()=>{ cover.classList.remove('gone'); cover.classList.add('enter'); document.body.classList.add('on-cover'); cover.scrollTop=0; setTimeout(()=>cover.classList.remove('enter'),520); }, reduce?0:470); }
+ $a('#cvToc a').forEach(a=>a.onclick=e=>{ e.preventDefault(); e.stopPropagation(); openApp(a.dataset.t,a.dataset.s); });
+ $q('#cvGo').onclick=()=>openApp('t1','c-ov');
+ if(logo){ logo.title='Back to cover'; logo.addEventListener('click',showCover); }
+ window.addEventListener('load',()=>setTimeout(()=>window.scrollTo(0,0),0));
+})();
+</script>
+
 </body>
 </html>

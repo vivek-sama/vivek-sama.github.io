@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>W.W. Grainger (NYSE: GWW): Vivek Sama</title>
-<meta name="description" content="Vivek Sama's equity research report on W.W. Grainger: three-statement model, DCF, trading comps and precedent deals, with a HOLD rating and $975 price target.">
+<meta name="description" content="Vivek Sama's equity research report on W.W. Grainger: three-statement model, DCF, trading comps and precedent deals, with a SELL rating and $975 price target.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
     </div>
     <div class="tombstone static case-ts">
   <span class="ts-top"><span class="ts-role">Equity research report</span><span class="ts-name">W.W. Grainger</span><span class="ts-ticker">NYSE: GWW</span><span class="ts-desc">Full valuation: DCF, trading comps and precedent deals</span></span>
-  <span class="ts-bottom"><span class="ts-rule" aria-hidden="true"></span><span class="ts-fig">HOLD, $975 price target</span><span class="ts-foot">Valued at Dec 31, 2025</span></span>
+  <span class="ts-bottom"><span class="ts-rule" aria-hidden="true"></span><span class="ts-fig">SELL, $975 price target</span><span class="ts-foot">vs $1,432.43 on Nov 30, 2026</span></span>
     </div>
   </div>
   <dl class="facts"><div><dt>Course</dt><dd>BBUS 452 Financial Modeling, UW Bothell</dd></div><div><dt>When</dt><dd>Fall 2026</dd></div><div><dt>Role</dt><dd>Solo: model, analysis and report</dd></div><div><dt>Tools</dt><dd>Excel, SEC filings</dd></div></dl></div></div>
@@ -40,10 +40,10 @@
   <div class="measure">
 
 <h2>The question</h2>
-<p>What is Grainger worth, and was the market pricing it fairly at the end of 2025?</p>
+<p>What is Grainger worth, and does its current share price make sense?</p>
 
 <h2>What I did</h2>
-<p>I built the model and wrote the analysis myself:</p>
+<p>I built the model, chose the assumptions and wrote the analysis:</p>
 <ul>
   <li>A three-statement model from Grainger&#8217;s 10-K data (FY2021&#8211;FY2025), forecast through FY2030 and including 2026 guidance</li>
   <li>A DCF with both an exit multiple and Gordon growth, using a FY2025 WACC of 6.7%</li>
@@ -62,15 +62,20 @@
     <tr><td>DCF, exit multiple</td><td class="num">$972.65</td></tr>
     <tr><td>DCF, Gordon growth</td><td class="num">$1,063.00</td></tr>
     <tr class="key"><td>12-month price target (range $900&#8211;$1,100)</td><td class="num">$975.00</td></tr>
-    <tr><td>Expected total return, with dividend</td><td class="num">about &#8722;2.5%</td></tr>
+    <tr><td>Market price (Nov 30, 2026)</td><td class="num">$1,432.43</td></tr>
+    <tr><td>Target vs the Nov 30, 2026 price</td><td class="num">&#8722;31.9%</td></tr>
   </tbody>
 </table>
-<p>An expected return of about &#8722;2.5% falls inside the HOLD band, so the rating is HOLD.</p>
+
+<h2>The rating: SELL</h2>
+<p>At the December 31, 2025 valuation date, the $975 target was 3.4% below the price, which was a HOLD. During 2026 the stock rose 42% to $1,432.43, above even my bull case of $1,171. Against that price the target implies about &#8722;32%, so I rate it SELL.</p>
+<p>Grainger is still the best operator in the industry, with a 29.8% return on invested capital. My view is that the price has run ahead of fundamentals the model already includes.</p>
+<p>As a check, rolling the $975 forward a year at the 6.66% WACC gives about $1,040. That is still about 27% below the November 30 price, so the SELL doesn&#8217;t depend on the older valuation date.</p>
 
 <h2>Limits</h2>
-<p>The valuation is as of December 31, 2025. By November 30, 2026, the stock was at $1,432.43, above every range in my model. Re-run at that price with unchanged assumptions, the model would say SELL. A real update would roll the valuation date forward and revisit the WACC and terminal assumptions.</p>
-<p>The exit multiple drives most of the value: moving it by &#177;2&#215; changes the result by about $257 per share, because the terminal value is most of the enterprise value.</p>
-<p class="note">The Excel model and analysis are my own. The interactive report was built with AI assistance from my model.</p>
+<p>The DCF is anchored to December 31, 2025 and isn&#8217;t rolled forward with updated WACC and terminal assumptions. The rating compares that value with the November 30, 2026 price.</p>
+<p>Margins drive the value most. Moving each input by the same &#177;10%, cost of goods sold changes the value by about &#177;40%, EBITDA margin by &#177;11% and the exit multiple by &#177;9%. WACC and revenue growth move it only about &#177;3% each. The biggest risk to the target is the business, not the discount rate.</p>
+<p class="note">All valuation numbers come from my Excel workbook, and I chose the assumptions and wrote the conclusions. ChatGPT for Excel helped build the scenario layout, sensitivity tables and football field, which I checked against the model. Claude built the interactive report from my workbook and helped run the &#177;10% sensitivity checks.</p>
   </div>
   <nav class="case-nav" aria-label="More case studies"><a class="prev" href="vult.html"><span>Previous</span>Vult</a><a class="next" href="ai-vc.html"><span>Next</span>AI in Venture Capital</a></nav>
 </article>
