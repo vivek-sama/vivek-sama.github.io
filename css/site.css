@@ -505,3 +505,8 @@ details p { font-size: 1.02rem; }
 .home-blog .section-note { margin: .4rem 0 0; font: 400 .95rem/1.5 var(--sans); color: var(--graphite); }
 .home-blog .section-note a { margin-left: .35rem; }
 .home-blog .post-list { margin-top: 1.25rem; }
+
+/* Align side panels with the right edge of the page (matches the header) */
+@media (min-width: 1101px) {
+  .post-layout, .case-layout { justify-content: space-between; column-gap: 4.5rem; }
+}
