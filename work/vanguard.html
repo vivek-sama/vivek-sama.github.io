@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261219c">
+<link rel="stylesheet" href="../css/site.css?v=20261219d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,14 +40,32 @@
   </aside>
   <div class="measure">
 
-<h2>The challenge</h2>
-<p>The 2026 Vanguard ETF Trading Challenge, run by Vanguard and Temple University's Fox School of Business, drew 116 teams of four from 63 universities, including Duke, UPenn, UChicago, UC Berkeley, Dartmouth, Johns Hopkins, Michigan, Northwestern, UCLA and NYU. Each team managed $1 million of simulated capital in Vanguard ETFs, $250,000 per member, with at most $62,500 in any one fund, limits on cash, and a minimum number of trades. Teams were ranked on Sharpe ratio, so the goal was the best return for each unit of risk, not the highest return.</p>
-<p>I found the challenge through a post from one of my professors and invited two other students to join. The organizers added a fourth teammate.</p>
+<h2>How it started</h2>
+<p>I found the challenge through a post from one of my professors and invited two other students to join. The organizers added a fourth teammate, and we called ourselves Team Pioneer.</p>
+<p>The 2026 Vanguard ETF Trading Challenge, run by Vanguard and Temple University's Fox School of Business, drew 116 teams of four from 63 universities, including Duke, UPenn, UChicago, UC Berkeley, Dartmouth, Johns Hopkins, Michigan, Northwestern, UCLA and NYU.</p>
+<p>The rules shaped everything we did. Each team managed $1 million of simulated capital in Vanguard ETFs, $250,000 per member, with at most $62,500 in any one fund, cash kept under 10%, and at least five trades per person. Trading ran for eight weeks and ended on November 6. Teams were ranked on Sharpe ratio, which measures return for each unit of volatility. The goal wasn't the highest return. It was the smoothest one.</p>
 
-<h2>The decision that mattered</h2>
-<p>We used the Bloomberg Terminal to compare ETFs and check portfolio risk. We began with a mix of growth and dividend equity ETFs (VGT, VYM, VIG). Halfway through, we broke into the top 10. At that point, I decided our job was to protect a strong risk-adjusted position, not to take more risk.</p>
-<p>I moved half the portfolio entirely into short-term bond and Treasury ETFs (VBIL, VUSB, VGUS, VGSH). The other half I split evenly between growth and defensive holdings, so about three-quarters of the portfolio was defensive.</p>
-<p>When the market fell sharply, many teams lost their gains. Our portfolio held up, and we climbed from the top 10 into the top 5.</p>
+<h2>The first weeks: two pairs</h2>
+<p>We split into two pairs. Calvin and I were one, and Ayaan and Alyssa were the other. That let us run different approaches side by side and compare them, instead of all four of us making the same bets.</p>
+<p>We used the Bloomberg Terminal to compare ETFs and check portfolio risk. We started with growth and dividend equity funds (VGT, VYM and VIG) alongside short-term bond funds (VBIL and VUSB).</p>
+
+<h2>September 24: the decision that mattered</h2>
+<p>Once we saw how the ranking worked, I realized our job was to protect a strong risk-adjusted position, not to take more risk. Under a Sharpe ranking, a portfolio that goes up a little every day beats one that goes up a lot with big swings.</p>
+<p>On September 24, we sold VGT, VYM and VIG and moved into short-term Treasury funds (VGUS and VGSH), keeping VBIL and VUSB. Half of the team went fully into short-term bond and Treasury ETFs. The other half split evenly between growth and defensive holdings. Overall, about three-quarters of our money was defensive.</p>
+
+<h2>October: the test</h2>
+<p>Then the market fell sharply in October. Many teams lost their gains, and when a portfolio swings that much, its Sharpe ratio falls with it. Ours held up. We climbed from the top 10 into the top 5, and then to 2nd.</p>
+
+<h2>The last three days</h2>
+<p>With three days left, we were 2nd. I wanted first. But chasing it would have meant adding risk to a portfolio built around low risk, so we held our positions instead of trading for the sake of it.</p>
+<p>Our Sharpe ratio slipped in those final days, and we finished 3rd of 116. That was enough to make the final.</p>
+<ol class="story-steps" aria-label="The eight weeks at a glance">
+  <li><b>Start</b><span>Growth, dividend and short-term bond ETFs, split across two pairs</span></li>
+  <li><b>Sept 24</b><span>Sold the equity funds; about three-quarters defensive</span></li>
+  <li><b>October</b><span>Market dropped sharply; our portfolio held up</span></li>
+  <li><b>Early November</b><span>Into the top 5, then 2nd with three days left</span></li>
+  <li class="end"><b>Nov 6</b><span>Trading ended: 3rd of 116, Sharpe ratio 3.64</span></li>
+</ol>
 
 <h2>Result</h2>
 <table>
@@ -61,8 +79,8 @@
   </tbody>
 </table>
 
-<h2>The final: pitching a new ETF to Vanguard</h2>
-<p>The finalists then had one week to design a new ETF and pitch it to judges from Vanguard. We proposed Vanguard BondBuilder TIPS: ten target-maturity TIPS ETFs, one for each year from 2027 to 2036, so a retiree can lock in the first ten years of spending in inflation-adjusted dollars.</p>
+<h2>One week to build an ETF</h2>
+<p>The finalists then had one week, from November 6 to 13, to design a new ETF and pitch it live to judges from Vanguard. We proposed Vanguard BondBuilder TIPS: ten target-maturity TIPS ETFs, one for each year from 2027 to 2036, so a retiree can lock in the first ten years of spending in inflation-adjusted dollars.</p>
 <p>I presented the product: how each fund works as one rung of a ladder, how it pays out in its final year, and how a retiree would hold it alongside stocks. Our backtest covered 166 ten-year retirements starting between 2003 and 2016, using the real yields available at each start date. Those are modeled results, since the funds don't exist yet.</p>
 <figure class="pe-widget ladder-widget" id="ladder" aria-labelledby="ld-h">
   <figcaption class="bchart-head"><strong id="ld-h">Try it: build a ten-year TIPS ladder</strong><span>Based on the example from my section of the pitch, priced at November 5, 2026 real yields</span></figcaption>
@@ -97,7 +115,7 @@
 </div>
 
 <h2>What I learned</h2>
-<p>The metric you're judged on should shape every decision. Under a Sharpe ranking, cutting volatility was worth more than adding return, and the hardest call was choosing not to chase the rally.</p>
+<p>The metric you're judged on should shape every decision. Under a Sharpe ranking, cutting volatility was worth more than adding return. The hardest calls were moving to bonds early, and choosing not to chase first place in the last three days.</p>
   </div>
   <nav class="case-nav" aria-label="More case studies"><a class="next" href="nebius.html"><span>Next</span>Nebius Group</a></nav>
 </article>
