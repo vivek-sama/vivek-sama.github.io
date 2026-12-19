@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261219a">
+<link rel="stylesheet" href="../css/site.css?v=20261219b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,6 +64,33 @@
     <p>A stock price is roughly earnings multiplied by the multiple investors are willing to pay for those earnings.</p>
     <p>Nvidia&#8217;s earnings held up. Data Center revenue was $107.6 billion in the quarter, up 110%, and gross margin was 74.8%. CNBC reported that the results beat expectations and included higher guidance for fiscal 2028.</p>
     <p>The multiple is what collapsed. On November 20, the day Reuters reported that the SEC was examining Nvidia&#8217;s accounting, the stock fell 14% and traded at roughly 8.4 times forward earnings, according to CNBC.</p>
+    <figure class="pe-widget" id="pe-widget" aria-labelledby="pe-h">
+      <figcaption class="bchart-head"><strong id="pe-h">Try it: what is the market paying for Nvidia&#8217;s earnings?</strong><span>Price = forward earnings per share &#215; P/E multiple</span></figcaption>
+      <div class="pe-controls">
+        <label for="pe-range">P/E multiple <output id="pe-val" for="pe-range">9.5&#215;</output></label>
+        <input type="range" id="pe-range" min="5" max="35" step="0.05" value="9.45" aria-describedby="pe-note">
+        <div class="pe-presets" role="group" aria-label="Preset multiples">
+          <button type="button" data-pe="8.4">Nov 20 low &#183; 8.4&#215;</button>
+          <button type="button" data-pe="9.45">Today &#183; 9.5&#215;</button>
+          <button type="button" data-pe="16">October record &#183; 16&#215;</button>
+          <button type="button" data-pe="25">25&#215;</button>
+        </div>
+      </div>
+      <div class="pe-result" aria-live="polite">
+        <div><span>Implied share price</span><strong id="pe-price">$142</strong></div>
+        <div><span>vs. Dec 18 close of $141.22</span><strong id="pe-diff">0%</strong></div>
+      </div>
+      <div class="pe-scale" aria-hidden="true">
+        <div class="pe-track"><i class="pe-fill" id="pe-fill"></i>
+          <b class="pe-mark" style="left:26.9%"><em>$141 today</em></b>
+          <b class="pe-mark up" style="left:45.5%"><em>$239 record</em></b>
+        </div>
+        <div class="pe-axis"><span>$0</span><span>$525</span></div>
+      </div>
+      <p class="bchart-note" id="pe-note">Forward earnings held at about $15 a share, my estimate backed out of CNBC&#8217;s 8.4&#215; multiple at $125.53 on Nov 20. Real estimates move, so treat the output as an illustration, not a price target.</p>
+      <noscript><p class="bchart-note">At about $15 of forward earnings: 8.4&#215; is about $126, 10&#215; about $149, 16&#215; about $239, 25&#215; about $374.</p></noscript>
+    </figure>
+    <p>Drag the slider and the point is easy to see. At the multiple the market paid on November 20, the same earnings were worth about $126 a share. At 16 times, roughly what the October record price works out to on today&#8217;s estimate, they&#8217;re worth about $239. Nothing about the earnings changed between those two numbers. Only confidence did.</p>
     <p>In other words, investors didn&#8217;t stop believing Nvidia would make money. They started demanding a much bigger discount for the uncertainty around it: who runs the company, what the SEC finds, and what Washington does about China.</p>
 
     <h2>What is one CEO worth?</h2>
@@ -183,5 +210,26 @@
     <p class="foot-copy">© 2026 Vivek Sama</p>
   </div>
 </footer>
+<script>
+(function(){
+  var EPS=125.53/8.4, NOW=141.22, MAX=525;
+  var r=document.getElementById('pe-range'); if(!r) return;
+  var v=document.getElementById('pe-val'), pr=document.getElementById('pe-price'),
+      df=document.getElementById('pe-diff'), fill=document.getElementById('pe-fill');
+  function upd(){
+    var pe=parseFloat(r.value), price=EPS*pe, d=(price/NOW-1)*100;
+    v.textContent=(Math.round(pe*10)/10).toFixed(1).replace(/\.0$/,'')+'\u00d7';
+    pr.textContent='$'+Math.round(price).toLocaleString('en-US');
+    var dr=Math.round(d);
+    df.textContent=dr===0?'0%':(dr>0?'+':'\u2212')+Math.abs(dr)+'%';
+    df.className=dr>0?'up':(dr<0?'down':'');
+    fill.style.width=Math.min(100,price/MAX*100)+'%';
+    document.querySelectorAll('.pe-presets button').forEach(function(b){b.setAttribute('aria-pressed',String(Math.abs(parseFloat(b.dataset.pe)-pe)<0.001));});
+  }
+  r.addEventListener('input',upd);
+  document.querySelectorAll('.pe-presets button').forEach(function(b){b.addEventListener('click',function(){r.value=b.dataset.pe;upd();});});
+  upd();
+})();
+</script>
 </body>
 </html>
