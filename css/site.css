@@ -432,3 +432,16 @@ details p { font-size: 1.02rem; }
   .report-cta { grid-column: 1; grid-row: 1; position: static; max-width: 40rem; margin: 2.5rem 0 0; }
   .case-layout > .case-nav { grid-row: 3; }
 }
+
+/* Vanguard: dean quote, NYSE photos, extra CTA link */
+.pull { margin: 2rem 0; padding: .25rem 0 .25rem 1.4rem; border-left: 3px solid var(--brass); }
+.pull p { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.5; color: var(--ink, #1a1f1e); margin: 0 0 .6rem; }
+.pull footer { font-size: .85rem; color: var(--graphite); }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1.5rem 0 .5rem; }
+.photo-grid figure { margin: 0; }
+.photo-grid a { display: block; border-radius: 4px; overflow: hidden; background: var(--rule); }
+.photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .3s ease; }
+.photo-grid a:hover img { transform: scale(1.02); }
+.photo-grid figcaption { font-size: .8rem; line-height: 1.4; color: var(--graphite); margin-top: .4rem; }
+.cta-more { margin: .9rem 0 0 !important; font-size: .85rem !important; }
+@media (max-width: 600px) { .photo-grid { grid-template-columns: 1fr 1fr; } .photo-grid figure.tall { grid-column: 1 / -1; } .photo-grid figure.tall img { aspect-ratio: 4 / 5; } }
